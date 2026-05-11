@@ -7,7 +7,7 @@ export default function Home() {
 
       <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
         <p className="mb-3 w-fit rounded-full border border-amber-200 bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-amber-900">
-          Wanderlust Labs MVP
+          Wanderlust Labs
         </p>
 
         <h1 className="max-w-3xl font-display text-4xl leading-tight text-slate-900 sm:text-6xl">

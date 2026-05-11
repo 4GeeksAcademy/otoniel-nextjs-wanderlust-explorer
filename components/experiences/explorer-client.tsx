@@ -1,25 +1,24 @@
 "use client";
 
-import { useMemo } from "react";
-import { useSearchParams } from "next/navigation";
 import { ExperienceCard } from "@/components/experiences/experience-card";
 import { SearchFilters } from "@/components/experiences/search-filters";
-import { filterExperiences, parseCategory } from "@/lib/experience-utils";
+import { useFavorites } from "@/components/providers/favorites-provider";
+import { useExperienceFilters } from "@/hooks/use-experience-filters";
 
 export function ExplorerClient() {
-  const searchParams = useSearchParams();
-
-  const results = useMemo(() => {
-    return filterExperiences({
-      search: searchParams.get("search") ?? undefined,
-      category: parseCategory(searchParams.get("category")),
-      destination: searchParams.get("destination") ?? undefined,
-    });
-  }, [searchParams]);
+  const { favoriteIds, toggleFavorite } = useFavorites();
+  const { search, category, destination, results, isPending, updateQuery } =
+    useExperienceFilters();
 
   return (
     <div className="space-y-6">
-      <SearchFilters />
+      <SearchFilters
+        search={search}
+        category={category}
+        destination={destination}
+        isPending={isPending}
+        updateQuery={updateQuery}
+      />
 
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-600">
@@ -35,7 +34,12 @@ export function ExplorerClient() {
       ) : (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((experience) => (
-            <ExperienceCard key={experience.id} experience={experience} />
+            <ExperienceCard
+              key={experience.id}
+              experience={experience}
+              isFavorite={favoriteIds.has(experience.id)}
+              onToggleFavorite={toggleFavorite}
+            />
           ))}
         </section>
       )}

@@ -1,56 +1,26 @@
 "use client";
 
-import { useTransition } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/data/experiences";
 
-export function SearchFilters() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
-
-  const search = searchParams.get("search") ?? "";
-  const category = searchParams.get("category") ?? "";
-  const destination = searchParams.get("destination") ?? "";
-
-  function updateQuery(next: {
+interface SearchFiltersProps {
+  search: string;
+  category: string;
+  destination: string;
+  isPending: boolean;
+  updateQuery: (next: {
     search?: string;
     category?: string;
     destination?: string;
-  }) {
-    const params = new URLSearchParams(searchParams.toString());
+  }) => void;
+}
 
-    const nextValues = {
-      search,
-      category,
-      destination,
-      ...next,
-    };
-
-    if (nextValues.search?.trim()) {
-      params.set("search", nextValues.search.trim());
-    } else {
-      params.delete("search");
-    }
-
-    if (nextValues.category?.trim()) {
-      params.set("category", nextValues.category.trim());
-    } else {
-      params.delete("category");
-    }
-
-    if (nextValues.destination?.trim()) {
-      params.set("destination", nextValues.destination.trim());
-    } else {
-      params.delete("destination");
-    }
-
-    startTransition(() => {
-      const query = params.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-    });
-  }
+export function SearchFilters({
+  search,
+  category,
+  destination,
+  isPending,
+  updateQuery,
+}: SearchFiltersProps) {
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">

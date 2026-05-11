@@ -1,4 +1,4 @@
-# Wanderlust Labs – Experiences Explorer (MVP)
+# Wanderlust Labs – Experiences Explorer
 
 Aplicación multipágina construida con **React** y **Next.js** para explorar, buscar y guardar experiencias únicas alrededor del mundo. Incluye búsqueda, filtros compartibles por URL y sistema de favoritos.
 
@@ -29,7 +29,7 @@ Aplicación multipágina construida con **React** y **Next.js** para explorar, b
 ## Overview
 
 Wanderlust Labs es una startup de travel-tech que permite descubrir y guardar experiencias únicas: desde tours gastronómicos hasta rutas de vela.  
-Este MVP implementa un **explorador de experiencias** con:
+Esta app implementa un **explorador de experiencias** con:
 
 - UI de descubrimiento basada en tarjetas
 - Búsqueda y filtros sincronizados con la URL

@@ -5,7 +5,7 @@ import { useFavorites } from "@/components/providers/favorites-provider";
 import { experiences } from "@/data/experiences";
 
 export default function FavoritesPage() {
-  const { favoriteIds } = useFavorites();
+  const { favoriteIds, toggleFavorite } = useFavorites();
   const favoriteExperiences = experiences.filter((experience) =>
     favoriteIds.has(experience.id)
   );
@@ -27,7 +27,12 @@ export default function FavoritesPage() {
       ) : (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {favoriteExperiences.map((experience) => (
-            <ExperienceCard key={experience.id} experience={experience} />
+            <ExperienceCard
+              key={experience.id}
+              experience={experience}
+              isFavorite={favoriteIds.has(experience.id)}
+              onToggleFavorite={toggleFavorite}
+            />
           ))}
         </section>
       )}

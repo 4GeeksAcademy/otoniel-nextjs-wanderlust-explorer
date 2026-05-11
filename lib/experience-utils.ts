@@ -5,9 +5,27 @@ function includesCaseInsensitive(source: string, query: string): boolean {
   return source.toLowerCase().includes(query.trim().toLowerCase());
 }
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function matchesTitleByRegex(title: string, pattern: string): boolean {
+  const normalizedPattern = pattern.trim();
+
+  if (!normalizedPattern) {
+    return true;
+  }
+
+  try {
+    return new RegExp(normalizedPattern, "i").test(title);
+  } catch {
+    return new RegExp(escapeRegex(normalizedPattern), "i").test(title);
+  }
+}
+
 export function filterExperiences(filters: ExperienceFilters): Experience[] {
   return experiences.filter((experience) => {
-    if (filters.search && !includesCaseInsensitive(experience.title, filters.search)) {
+    if (filters.search && !matchesTitleByRegex(experience.title, filters.search)) {
       return false;
     }
 

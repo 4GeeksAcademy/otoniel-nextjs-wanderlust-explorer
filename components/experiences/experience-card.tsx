@@ -3,11 +3,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Experience } from "@/types/experience";
-import { useFavorites } from "@/components/providers/favorites-provider";
 
-export function ExperienceCard({ experience }: { experience: Experience }) {
-  const { isFavorite, toggleFavorite } = useFavorites();
-  const favorite = isFavorite(experience.id);
+interface ExperienceCardProps {
+  experience: Experience;
+  isFavorite: boolean;
+  onToggleFavorite: (id: string) => void;
+}
+
+export function ExperienceCard({
+  experience,
+  isFavorite,
+  onToggleFavorite,
+}: ExperienceCardProps) {
 
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -21,11 +28,11 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
         />
         <button
           type="button"
-          onClick={() => toggleFavorite(experience.id)}
+          onClick={() => onToggleFavorite(experience.id)}
           className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-sm font-semibold text-slate-900 shadow hover:bg-white"
-          aria-label={favorite ? "Quitar de favoritos" : "Agregar a favoritos"}
+          aria-label={isFavorite ? "Quitar de favoritos" : "Agregar a favoritos"}
         >
-          {favorite ? "♥" : "♡"}
+          {isFavorite ? "♥" : "♡"}
         </button>
       </div>
 
